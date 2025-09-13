@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Zama Domains</title>
+  <style>
+    :root {
+      --yellow: #FFD600;
+      --lightgrey: #F0F0F0;
+      --dark: #222;
+    }
+    * {margin:0;padding:0;box-sizing:border-box;}
+    body {
+      font-family: Arial, sans-serif;
+      background: var(--lightgrey);
+      color: var(--dark);
+      scroll-behavior: smooth;
+      font-size: 18px;
+    }
+    h1 {
+      font-size: 5rem;
+      margin-bottom: 20px;
+      text-align:center;
+    }
+    h2 {
+      font-size: 2rem;
+      margin-bottom: 10px;
+    }
+    p, li {
+      font-size: 1.2rem;
+      line-height: 1.6;
+    }
+    header {
+      position: fixed;
+      top:0;left:0;right:0;
+      background: var(--yellow);
+      padding: 20px 40px;
+      display:flex;
+      justify-content: space-between;
+      align-items:center;
+      z-index:1000;
+      font-size: 1.2rem;
+    }
+    .logo { border: 3px solid white;
+    border-radius: 40px;
+    text-decoration: none;
+    margin: 20px;
+    padding: 10px;
+    font-weight: bold;
+    cursor: pointer;
+    font-size: 1.4rem;
+    color: #000; }
+    nav ul {display:flex;gap:25px;list-style:none;}
+    nav a {text-decoration:none;color:#000;font-weight:bold;font-size:1.2rem;}
+    nav a:hover {text-decoration:underline;}
+    .hamburger {display:none;flex-direction:column;cursor:pointer;}
+    .hamburger span {
+      height:4px;width:30px;background:#000;margin:5px 0;border-radius:5px;
+    }
+    @media(max-width:768px){
+      nav ul {
+        display:none;
+        flex-direction:column;
+        background: var(--yellow);
+        position:absolute;
+        top:70px;right:20px;
+        padding:15px;
+        border-radius:8px;
+      }
+      nav ul.show {display:flex;}
+      .hamburger {display:flex;}
+    }
+    section {
+      min-height:100vh;
+      padding:120px 40px 60px;
+      display:flex;
+      flex-direction:column;
+      justify-content:center;
+      align-items:center;
+      animation: fadeIn 1s ease;
+    }
+    @keyframes fadeIn {from{opacity:0;transform:translateY(20px);}to{opacity:1;transform:translateY(0);}}
+    .btn {
+       text-decoration-color: #000;
+       padding: 15px 30px;
+       background: var(--yellow);
+       border: 3px solid white;
+       border-radius: 40px;
+       font-weight: bold;
+       cursor: pointer;
+       margin-top: 15px;
+       font-size: 1.2rem;
+       color: #000; /* 👈 always black text */
+  }
+    .mint-box {
+      background:#fff;
+      padding:40px;
+      border-radius:16px;
+      max-width:600px;
+      width:100%;
+      text-align:center;
+      box-shadow:0 5px 15px rgba(0,0,0,0.15);
+    }
+    .domain-row{display:flex;align-items:center;margin-top:15px;}
+    .domain-row input {
+      flex:1;
+      padding:15px;
+      font-size:1.2rem;
+      border-radius:10px 0 0 10px;
+      border:1px solid #ccc;
+    }
+    .suffix {
+      background: var(--yellow);
+      padding:15px 20px;
+      font-size:1.2rem;
+      font-weight:bold;
+      border-radius:0 10px 10px 0;
+    }
+    #result{
+      margin-top:20px;
+      font-size:1.3rem;
+      font-family:monospace;
+      white-space:pre;
+    }
+    .reason{
+      margin-top:40px;
+      background:#fff;
+      padding:30px;
+      border-radius:16px;
+      font-size:2.2rem;
+      box-shadow:0 5px 15px rgba(0,0,0,0.1);
+      max-width:1000px;
+    }
+    .person{
+      display:flex;
+      align-items:center;
+      gap:30px;
+      background:#fcfafa;
+      padding:30px;
+      border-radius:16px;
+      margin-top:30px;
+      max-width:800px;
+      box-shadow:0 5px 15px rgba(0,0,0,0.1);
+    }
+    .person img{
+      width:180px;
+      height:180px;
+      border-radius:50%;
+      object-fit:cover;
+      border:4px solid var(--yellow);
+    }
+    .person h2 { font-size:1.8rem; margin-bottom:8px; }
+    .person p { font-size:1.2rem; }
+    .gallery{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+      gap:30px;
+      margin-top:30px;
+      width:100%;
+      max-width:1000px;
+    }
+    .gallery img{
+      width:100%;
+      height:250px;
+      object-fit:cover;
+      border-radius:16px;
+      transition: transform 0.3s;
+      box-shadow:0 4px 12px rgba(0,0,0,0.2);
+    }
+    .gallery img:hover{transform:scale(1.05);}
+    footer{
+      text-align:center;
+      padding:30px;
+      color:#555;
+      font-size:1.1rem;
+      background:#eee;
+    }
+    .wallet-btn {margin-left:20px;
+    color:#000 !important; /* 👈 force black text even after connect */
+  }
+
+  .why-mint {
+  text-align: center;
+  margin: 60px auto;
+  max-width: 1000px;
+}
+
+.why-title {
+  font-size: 2rem;
+  font-weight: bold;
+  margin-bottom: 30px;
+}
+
+.why-boxes {
+  display: flex;
+  justify-content: space-around;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.why-box {
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  padding: 20px;
+  width: 280px;
+  text-align: center;
+}
+
+.why-box img {
+  border-radius: 16px;
+    max-width: 217px;
+    margin-bottom: 15px;
+}
+
+
+.why-box p {
+  font-size: 1.1rem;
+  color: #333;
+}
+
+.footer{
+display: block;
+    margin: auto;
+    justify-content: center;
+    text-align: center;
+    text-decoration: none;
+}
+  </style>
+</head>
+<body>
+
+<header>
+  <a class="logo" href="https://x.com/bit_lunabit" target="_blank">✨ Created by @bit_lunabit</a>
+  <nav>
+    <div class="hamburger" onclick="toggleMenu()">
+      <span></span><span></span><span></span>
+    </div>
+    <ul id="navLinks">
+      <li><a href="#mint">Get Domain</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#gallery">Innovation & Partners</a></li>
+    </ul>
+  </nav>
+  <button class="btn wallet-btn" onclick="connectWallet()">Connect Wallet</button>
+</header>
+
+<!-- Page 1: Mint -->
+<section id="mint">
+  <h1>Mint Your <strong>.zama</strong> Domain</h1>
+  <div class="mint-box">
+    <form id="mintForm">
+      <label style="font-size:1.2rem;font-weight:bold;">Choose your name:</label>
+      <div class="domain-row">
+        <input type="text" id="domain" placeholder="yourname" required>
+        <span class="suffix">.zama</span>
+      </div>
+      <button type="submit" class="btn">Mint Now</button>
+    </form>
+    <div id="result"></div>
+  </div>
+
+  <div class="why-mint">
+  <h2 class="why-title">Why Mint a Domain?</h2>
+  <div class="why-boxes">
+    <div class="why-box">
+      <img src="https://pbs.twimg.com/card_img/1964453074308673536/kZncDdZe?format=jpg&name=small" alt="Identity" />
+      <p>Secure your Web3 identity</p>
+    </div>
+    <div class="why-box">
+      <img src="https://pbs.twimg.com/media/GpyHgfDWgAAkoqz?format=jpg&name=small" alt="Unique" />
+      <p>Protect your unique name</p>
+    </div>
+    <div class="why-box">
+      <img src="https://pbs.twimg.com/media/GrDgkKJXkAAeyiJ?format=jpg&name=small" alt="Future" />
+      <p>Future utility in smart contracts & NFTs</p>
+    </div>
+  </div>
+</div>
+</section>
+<!-- Page 2: About -->
+<section id="about">
+  <img src="https://pbs.twimg.com/media/GTVKee_W8AAs3wv?format=jpg&name=large" alt="" style="border-radius: 10px;">
+  <p style="max-width:1520px;margin:20px auto;background:#efb8b8;padding:30px;border-radius:16px;box-shadow:0 5px 15px rgba(240, 201, 4, 0.1);">
+    Zama is an open-source cryptography company founded by Dr. Rand Hindi (CEO) and Dr. Pascal Paillier (Co-founder).
+    It focuses on Fully Homomorphic Encryption (FHE) — computing on encrypted data.
+    Products include FHEVM, Concrete ML, TFHE-rs etc. In 2025, Zama became the first FHE unicorn with $57M Series B raise.
+  </p>
+  <div class="person">
+    <img src="https://pbs.twimg.com/media/G0I7n2BasAAZFxY?format=png&name=small" alt="Rand Hindi">
+    <div><h2>Dr. Rand Hindi</h2><p>Co-Founder & CEO</p></div>
+  </div>
+  <div class="person">
+    <img src="https://pbs.twimg.com/profile_images/1567869506575384577/qxnGbDl2_400x400.jpg" alt="Pascal Paillier">
+    <div><h2>Dr. Pascal Paillier</h2><p>Co-Founder & Research Lead</p></div>
+  </div>
+</section>
+
+<!-- Page 3: Gallery -->
+<section id="gallery">
+  <h1>Innovation & Partners 🤝</h1>
+  <div class="gallery">
+    <img src="https://pbs.twimg.com/media/GuTb-WcXcAA94bd?format=jpg&name=4096x4096" alt="Zama X 1">
+    <img src="https://pbs.twimg.com/media/GurhxIPX0AALDh7?format=jpg&name=large" alt="Zama Banner">
+    <img src="https://cdn.prod.website-files.com/622ef9de9152c97467eac748/68414c8a38779dd30fc2ec1d_video%20tutorial%20covers%20(1359%20x%20948%20px)%20(11).png" alt="Zama Team">
+    <img src="https://cdn.prod.website-files.com/622ef9de9152c97467eac748/68b8514b04f09c2ea80c6d29_zama-airdrop.webp" alt="Zama Art">
+    <img src="https://cdn.prod.website-files.com/622ef9de9152c97467eac748/6880ce0b26e4f868d4bcb83c_zamaoz.png" alt="Zama begal">
+    <img src="https://cdn.prod.website-files.com/622ef9de9152c97467eac748/688a13974f045ac5e35106e5_zama_conduit.png" alt="Zama Art">
+  </div>
+</section>
+
+<a class="footer" href="https://x.com/bit_lunabit" target="_blank" >✨ Created by @bit_lunabit </a>
+
+<script>
+  function toggleMenu(){
+    document.getElementById('navLinks').classList.toggle('show');
+  }
+
+  const form = document.getElementById("mintForm");
+  const result = document.getElementById("result");
+  form.addEventListener("submit", function(e){
+    e.preventDefault();
+    const name = document.getElementById("domain").value.trim();
+    if(!name){ result.textContent="⚠️ Enter a name."; return; }
+    result.textContent = `🎉 Minted: ${name}.zama\nOwner: 0xcd32…4b3f`;
+  });
+
+  // ✅ Wallet connect + show address in button
+  async function connectWallet(){
+    const walletBtn = document.querySelector(".wallet-btn");
+
+    if (typeof window.ethereum !== "undefined") {
+      try {
+        const accounts = await window.ethereum.request({ method: "eth_requestAccounts" });
+        const account = accounts[0];
+
+        // Short address (0x1234...abcd)
+        const shortAcc = account.substring(0,6) + "..." + account.substring(account.length-4);
+
+        walletBtn.textContent = shortAcc; 
+        walletBtn.style.color = "#000";   // 👈 force text black after connect
+        walletBtn.disabled = true;        // disable after connect (optional)
+      } catch (error) {
+        console.error(error);
+        alert("❌ Wallet connection failed.");
+      }
+    } else {
+      alert("⚠️ MetaMask not found! Please install it.");
+    }
+  }
+
+</script>
+</body>
+</html>
